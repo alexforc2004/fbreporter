@@ -2,11 +2,11 @@ import subprocess
 import requests
 from datetime import datetime
 
-target = input("Dkhl domain (example.com): ").strip()
-
+target = input("Dkhl domain (example.com): ").strip().replace("https://", "").replace("http://", "").replace("/", "")
 print("\n[●] Scanning open ports...\n")
 
-nmap_cmd = ["nmap", "-Pn", "-T4", "--top-ports", "1000", target]
+nmap_cmd = [r"C:\Program Files (x86)\Nmap\nmap.exe", "-Pn", "-T4", "--top-ports", "1000", target]
+
 result = subprocess.run(nmap_cmd, capture_output=True, text=True)
 
 open_ports = []

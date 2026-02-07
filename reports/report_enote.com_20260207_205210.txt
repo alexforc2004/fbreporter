@@ -1,0 +1,9 @@
+Security Report for enote.com
+========================================
+
+Open Ports:
+80/tcp  open  http
+443/tcp open  https
+
+Missing Security Headers:
+Content-Security-Policy
